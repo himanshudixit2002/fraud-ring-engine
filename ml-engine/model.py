@@ -15,3 +15,7 @@ class FraudGATModel(torch.nn.Module):
         x = F.elu(x)
         x = F.dropout(x, p=0.4, training=self.training)
         
+        # Second Graph Attention Layer
+        x = self.conv2(x, edge_index)
+        
+        return x
