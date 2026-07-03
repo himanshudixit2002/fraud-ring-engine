@@ -8,3 +8,8 @@ import java.time.Instant;
 public class Transaction {
     private String transactionId;
     private String userId;
+    private String cardId;
+    private String merchantId;
+    private BigDecimal amount;
+    private Instant timestamp;
+}
