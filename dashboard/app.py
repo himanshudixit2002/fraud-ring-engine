@@ -25,3 +25,14 @@ if st.sidebar.button("Check Score") and user_id:
             st.write("#### Extracted Graph Features")
             features = data.get('features', {})
             st.json(features)
+        else:
+            st.sidebar.error("Error fetching score")
+    except Exception as e:
+        st.sidebar.error(f"Connection error: {e}")
+
+st.write("---")
+st.write("### Instructions")
+st.markdown("""
+1. Run the `simulator/generate_data.py` script to pump transactions into Kafka.
+2. The Flink Stream Processor reads these, updates Redis (feature store) and Memgraph (graph db).
+3. Enter a User ID from the simulator output into the sidebar to see real-time Graph Neural Network (GNN) scoring!
