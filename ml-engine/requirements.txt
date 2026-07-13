@@ -1,3 +1,7 @@
 fastapi==0.104.1
 uvicorn==0.24.0.post1
 redis==5.0.1
+neo4j==5.14.1
+torch==2.1.0
+torch_geometric==2.4.0
+pydantic==2.4.2
