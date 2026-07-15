@@ -25,3 +25,13 @@ def health_check():
 @app.post("/score")
 def get_fraud_score(request: FraudScoreRequest):
     user_id = request.user_id
+    
+    # 1. Fetch feature from Redis
+    tx_count = redis_client.get(f"user_tx_count:{user_id}")
+    tx_count = float(tx_count) if tx_count else 0.0
+
+    # 2. Query 2-hop neighborhood from Memgraph
+    # We will simply count degrees in a 2-hop radius for a basic graph feature
+    with neo4j_driver.session() as session:
+        result = session.run("""
+            MATCH (u:User {id: $user_id})-[:TRANSACTS]->(c:Card)<-[:TRANSACTS]-(u2:User)
