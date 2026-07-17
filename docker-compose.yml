@@ -29,3 +29,15 @@ services:
       - "7687:7687"
       - "3000:3000"
       - "7444:7444"
+    environment:
+      - MEMGRAPH_PORT=7687
+
+  redis:
+    image: redis:7.0
+    ports:
+      - "6379:6379"
+
+  jobmanager:
+    image: flink:1.17
+    ports:
+      - "8081:8081"
