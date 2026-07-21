@@ -35,3 +35,14 @@ def get_fraud_score(request: FraudScoreRequest):
     with neo4j_driver.session() as session:
         result = session.run("""
             MATCH (u:User {id: $user_id})-[:TRANSACTS]->(c:Card)<-[:TRANSACTS]-(u2:User)
+            RETURN count(DISTINCT u2) as two_hop_users, count(DISTINCT c) as one_hop_cards
+        """, user_id=user_id)
+        record = result.single()
+        if not record:
+            two_hop_users = 0
+            one_hop_cards = 0
+        else:
+            two_hop_users = record["two_hop_users"]
+            one_hop_cards = record["one_hop_cards"]
+            
+    # 3. Create dummy edge indices and features for the GNN model
