@@ -46,3 +46,12 @@ def get_fraud_score(request: FraudScoreRequest):
             one_hop_cards = record["one_hop_cards"]
             
     # 3. Create dummy edge indices and features for the GNN model
+    # Node features: [tx_count, one_hop_cards, two_hop_users]
+    x = torch.tensor([[tx_count, float(one_hop_cards), float(two_hop_users)]], dtype=torch.float32)
+    
+    # Edge index: Self-loop for single node
+    edge_index = torch.tensor([[0], [0]], dtype=torch.long)
+    
+    # 4. Forward pass
+    with torch.no_grad():
+        score_logit = model(x, edge_index)
