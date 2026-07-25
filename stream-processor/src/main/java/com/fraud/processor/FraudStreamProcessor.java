@@ -12,3 +12,15 @@ import org.apache.flink.streaming.api.functions.sink.RichSinkFunction;
 import org.neo4j.driver.AuthTokens;
 import org.neo4j.driver.Driver;
 import org.neo4j.driver.GraphDatabase;
+import org.neo4j.driver.Session;
+import redis.clients.jedis.Jedis;
+
+public class FraudStreamProcessor {
+
+    public static void main(String[] args) throws Exception {
+        StreamExecutionEnvironment env = StreamExecutionEnvironment.getExecutionEnvironment();
+
+        KafkaSource<String> source = KafkaSource.<String>builder()
+                .setBootstrapServers("kafka:29092")
+                .setTopics("raw-transactions")
+                .setGroupId("fraud-group")
