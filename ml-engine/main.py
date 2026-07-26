@@ -55,3 +55,6 @@ def get_fraud_score(request: FraudScoreRequest):
     # 4. Forward pass
     with torch.no_grad():
         score_logit = model(x, edge_index)
+        score_prob = torch.sigmoid(score_logit).item()
+        
+    return {
