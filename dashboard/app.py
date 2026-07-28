@@ -36,3 +36,4 @@ st.markdown("""
 1. Run the `simulator/generate_data.py` script to pump transactions into Kafka.
 2. The Flink Stream Processor reads these, updates Redis (feature store) and Memgraph (graph db).
 3. Enter a User ID from the simulator output into the sidebar to see real-time Graph Neural Network (GNN) scoring!
+""")
