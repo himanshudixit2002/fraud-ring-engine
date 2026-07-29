@@ -18,3 +18,17 @@ def generate_transaction(is_fraud=False):
     if is_fraud:
         user_id = random.choice(fraud_users)
         card_id = random.choice(fraud_cards)
+        amount = round(random.uniform(1000, 5000), 2)
+    else:
+        user_id = random.choice(normal_users)
+        card_id = random.choice(normal_cards)
+        amount = round(random.uniform(5, 100), 2)
+        
+    return {
+        "transactionId": fake.uuid4(),
+        "userId": user_id,
+        "cardId": card_id,
+        "merchantId": fake.uuid4(),
+        "amount": amount
+    }
+
