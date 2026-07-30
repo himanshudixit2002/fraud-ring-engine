@@ -32,3 +32,16 @@ def generate_transaction(is_fraud=False):
         "amount": amount
     }
 
+if __name__ == "__main__":
+    print("Starting transaction simulator...")
+    while True:
+        # 10% chance of a fraud ring transaction
+        is_fraud = random.random() < 0.1
+        tx = generate_transaction(is_fraud)
+        try:
+            res = requests.post(API_URL, json=tx)
+            print(f"Sent {'[FRAUD]' if is_fraud else '[NORMAL]'} TX {tx['transactionId']} - Amount: {tx['amount']} - Status: {res.status_code}")
+        except Exception as e:
+            print(f"Failed to connect to ingestion API: {e}")
+        
+        time.sleep(random.uniform(0.1, 1.0))
