@@ -24,3 +24,8 @@ public class FraudStreamProcessor {
                 .setBootstrapServers("kafka:29092")
                 .setTopics("raw-transactions")
                 .setGroupId("fraud-group")
+                .setStartingOffsets(OffsetsInitializer.earliest())
+                .setValueOnlyDeserializer(new SimpleStringSchema())
+                .build();
+
+        env.fromSource(source, WatermarkStrategy.noWatermarks(), "Kafka Source")
