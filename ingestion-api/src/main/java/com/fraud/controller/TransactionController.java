@@ -18,3 +18,8 @@ public class TransactionController {
     private static final String TOPIC = "raw-transactions";
 
     @Autowired
+    private KafkaTemplate<String, Transaction> kafkaTemplate;
+
+    @PostMapping
+    public ResponseEntity<String> submitTransaction(@RequestBody Transaction transaction) {
+        if (transaction.getTransactionId() == null) {
