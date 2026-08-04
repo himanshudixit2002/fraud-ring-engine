@@ -16,3 +16,14 @@
 
 Modern financial fraud is rarely committed in isolation. Fraudsters operate in **rings**, sharing compromised devices, IP addresses, and merchant terminals. Traditional rules-based systems and tabular machine learning models fail to catch these complex, multi-hop relationships.
 
+This project is a complete microservices architecture that ingests transaction streams, continuously updates a highly-connected graph database, and evaluates subgraphs in real-time using a **Graph Attention Network (GAT)** to assign fraud probability scores.
+
+## 🏗️ Architecture & Tech Stack
+
+Our pipeline operates in milliseconds, passing data through 4 key stages:
+
+1. **Event Ingestion (Java Spring Boot):** Exposes a high-throughput REST API that acts as the entry point for credit card transactions, immediately publishing them to **Apache Kafka**.
+2. **Stream Processing (Apache Flink):** Consumes the Kafka topic, updates temporal features (like rolling transaction counts) in **Redis**, and maps the transaction into Nodes (Users, Cards) and Edges (Transacts) in **Memgraph**.
+3. **Graph AI Engine (Python, FastAPI, PyTorch):** Upon request, queries the 2-hop graph neighborhood from Memgraph, combines it with temporal features from Redis, and runs an inference pass through a **PyTorch Geometric** model.
+4. **Monitoring (Streamlit):** A live dashboard to visualize scores and graph properties.
+
