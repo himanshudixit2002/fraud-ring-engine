@@ -23,3 +23,13 @@ public class TransactionController {
     @PostMapping
     public ResponseEntity<String> submitTransaction(@RequestBody Transaction transaction) {
         if (transaction.getTransactionId() == null) {
+            transaction.setTransactionId(UUID.randomUUID().toString());
+        }
+        if (transaction.getTimestamp() == null) {
+            transaction.setTimestamp(Instant.now());
+        }
+        
+        kafkaTemplate.send(TOPIC, transaction.getTransactionId(), transaction);
+        return ResponseEntity.ok("Transaction ingested: " + transaction.getTransactionId());
+    }
+}
