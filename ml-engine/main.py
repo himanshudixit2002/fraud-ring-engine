@@ -58,3 +58,11 @@ def get_fraud_score(request: FraudScoreRequest):
         score_prob = torch.sigmoid(score_logit).item()
         
     return {
+        "user_id": user_id,
+        "fraud_probability": score_prob,
+        "features": {
+            "tx_count": tx_count,
+            "one_hop_cards": one_hop_cards,
+            "two_hop_users": two_hop_users
+        }
+    }
