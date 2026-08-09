@@ -27,3 +27,8 @@ Our pipeline operates in milliseconds, passing data through 4 key stages:
 3. **Graph AI Engine (Python, FastAPI, PyTorch):** Upon request, queries the 2-hop graph neighborhood from Memgraph, combines it with temporal features from Redis, and runs an inference pass through a **PyTorch Geometric** model.
 4. **Monitoring (Streamlit):** A live dashboard to visualize scores and graph properties.
 
+## 🚀 Quick Start (Docker Compose)
+
+Everything is fully Dockerized. You can run the entire pipeline with a single command.
+
+```bash
