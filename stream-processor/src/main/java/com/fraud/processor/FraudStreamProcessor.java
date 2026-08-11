@@ -29,3 +29,14 @@ public class FraudStreamProcessor {
                 .build();
 
         env.fromSource(source, WatermarkStrategy.noWatermarks(), "Kafka Source")
+           .addSink(new GraphAndFeatureSink());
+
+        env.execute("Fraud Stream Processor");
+    }
+
+    public static class GraphAndFeatureSink extends RichSinkFunction<String> {
+        private transient Driver neo4jDriver;
+        private transient Jedis jedis;
+        private transient ObjectMapper mapper;
+
+        @Override
