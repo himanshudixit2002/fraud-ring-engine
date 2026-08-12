@@ -32,3 +32,15 @@ Our pipeline operates in milliseconds, passing data through 4 key stages:
 Everything is fully Dockerized. You can run the entire pipeline with a single command.
 
 ```bash
+# 1. Clone the repository
+git clone https://github.com/YOUR_USERNAME/fraud-ring-engine.git
+cd fraud-ring-engine
+
+# 2. Build and start all 9 microservices and databases
+./run_simulator.sh
+```
+
+### What happens when you run this?
+- All infrastructure (Zookeeper, Kafka, Redis, Memgraph, Flink JobManager/TaskManager) spins up.
+- The **Ingestion API**, **ML Engine**, and **Dashboard** are built and deployed.
+- A **Flink Submitter** container compiles the Flink Java stream processor and automatically submits it to the cluster.
