@@ -40,3 +40,17 @@ public class FraudStreamProcessor {
         private transient ObjectMapper mapper;
 
         @Override
+        public void open(Configuration parameters) throws Exception {
+            neo4jDriver = GraphDatabase.driver("bolt://memgraph:7687", AuthTokens.none());
+            jedis = new Jedis("redis", 6379);
+            mapper = new ObjectMapper();
+        }
+
+        @Override
+        public void close() throws Exception {
+            if (neo4jDriver != null) {
+                neo4jDriver.close();
+            }
+            if (jedis != null) {
+                jedis.close();
+            }
