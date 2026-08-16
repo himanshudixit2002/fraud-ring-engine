@@ -44,3 +44,17 @@ cd fraud-ring-engine
 - All infrastructure (Zookeeper, Kafka, Redis, Memgraph, Flink JobManager/TaskManager) spins up.
 - The **Ingestion API**, **ML Engine**, and **Dashboard** are built and deployed.
 - A **Flink Submitter** container compiles the Flink Java stream processor and automatically submits it to the cluster.
+- A **Python Simulator** starts pumping synthetic transactions (both normal and fraudulent) into the pipeline.
+
+## 📊 Live Dashboard & Scoring
+
+Once the simulator is running, open the **Streamlit Dashboard**:
+👉 **[http://localhost:8501](http://localhost:8501)**
+
+1. Check your terminal running `./run_simulator.sh`.
+2. Look for a line that says `[FRAUD] TX...` or `[NORMAL] TX...` and copy the `userId`.
+3. Paste the `userId` into the Dashboard sidebar.
+4. Watch the PyTorch model evaluate the risk in real-time based on the evolving graph structure!
+
+## 📂 Repository Structure
+
