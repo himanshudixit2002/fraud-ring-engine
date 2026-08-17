@@ -58,3 +58,16 @@ Once the simulator is running, open the **Streamlit Dashboard**:
 
 ## 📂 Repository Structure
 
+```text
+fraud-ring-engine/
+├── docker-compose.yml       # Orchestrates the entire microservice stack
+├── run_simulator.sh         # Startup and simulation wrapper
+├── ingestion-api/           # Spring Boot REST API + Kafka Producer
+├── stream-processor/        # Apache Flink Java Job (Kafka -> Redis/Memgraph)
+├── ml-engine/               # FastAPI + PyTorch Geometric Model
+├── dashboard/               # Streamlit real-time monitoring UI
+└── simulator/               # Python synthetic data generator
+```
+
+## 🧠 The Graph Neural Network Model
+
