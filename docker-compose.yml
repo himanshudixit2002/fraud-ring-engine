@@ -41,3 +41,12 @@ services:
     image: flink:1.17
     ports:
       - "8081:8081"
+    command: jobmanager
+    environment:
+      - |
+        FLINK_PROPERTIES=
+        jobmanager.rpc.address: jobmanager
+
+  taskmanager:
+    image: flink:1.17
+    depends_on:
