@@ -54,3 +54,16 @@ public class FraudStreamProcessor {
             if (jedis != null) {
                 jedis.close();
             }
+        }
+
+        @Override
+        public void invoke(String value, Context context) throws Exception {
+            JsonNode tx = mapper.readTree(value);
+            String txId = tx.get("transactionId").asText();
+            String userId = tx.get("userId").asText();
+            String cardId = tx.get("cardId").asText();
+            double amount = tx.get("amount").asDouble();
+
+            // 1. Update rolling frequency counter in Redis
+            String userKey = "user_tx_count:" + userId;
+            jedis.incr(userKey);
