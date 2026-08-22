@@ -50,3 +50,16 @@ services:
   taskmanager:
     image: flink:1.17
     depends_on:
+      - jobmanager
+    command: taskmanager
+    environment:
+      - |
+        FLINK_PROPERTIES=
+        jobmanager.rpc.address: jobmanager
+        taskmanager.numberOfTaskSlots: 2
+
+  ingestion-api:
+    build: ./ingestion-api
+    ports:
+      - "8080:8080"
+    depends_on:
