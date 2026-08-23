@@ -67,3 +67,12 @@ public class FraudStreamProcessor {
             // 1. Update rolling frequency counter in Redis
             String userKey = "user_tx_count:" + userId;
             jedis.incr(userKey);
+            jedis.expire(userKey, 3600); // 1 hour rolling window approximation
+
+            // 2. Connect to Memgraph via Cypher queries
+            try (Session session = neo4jDriver.session()) {
+                String cypher = "MERGE (u:User {id: $userId}) " +
+                                "MERGE (c:Card {id: $cardId}) " +
+                                "CREATE (u)-[r:TRANSACTS {txId: $txId, amount: $amount}]->(c)";
+                session.run(cypher, org.neo4j.driver.Values.parameters(
+                        "userId", userId,
