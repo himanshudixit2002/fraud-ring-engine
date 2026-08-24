@@ -76,3 +76,10 @@ public class FraudStreamProcessor {
                                 "CREATE (u)-[r:TRANSACTS {txId: $txId, amount: $amount}]->(c)";
                 session.run(cypher, org.neo4j.driver.Values.parameters(
                         "userId", userId,
+                        "cardId", cardId,
+                        "txId", txId,
+                        "amount", amount
+                ));
+            }
+        }
+    }
