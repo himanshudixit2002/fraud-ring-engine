@@ -63,3 +63,14 @@ services:
     ports:
       - "8080:8080"
     depends_on:
+      - kafka
+
+  ml-engine:
+    build: ./ml-engine
+    ports:
+      - "8000:8000"
+    depends_on:
+      - memgraph
+      - redis
+
+  dashboard:
