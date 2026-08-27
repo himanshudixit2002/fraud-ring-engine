@@ -74,3 +74,9 @@ services:
       - redis
 
   dashboard:
+    build: ./dashboard
+    ports:
+      - "8501:8501"
+    depends_on:
+      - ml-engine
+
