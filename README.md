@@ -71,3 +71,9 @@ fraud-ring-engine/
 
 ## 🧠 The Graph Neural Network Model
 
+The core AI is built using `torch_geometric.nn.GATConv` (Graph Attention Networks). Unlike standard neural networks that only look at a single user's features, the GAT layers allow the model to "pay attention" to the behavior of neighboring nodes (e.g., "Are the cards this user is transacting with also connected to other high-velocity users?"). 
+
+## 🤝 Contributing
+Contributions, issues, and feature requests are welcome! Feel free to check the [issues page](https://github.com/YOUR_USERNAME/fraud-ring-engine/issues).
+
+---
