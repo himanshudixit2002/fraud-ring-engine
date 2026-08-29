@@ -80,3 +80,12 @@ services:
     depends_on:
       - ml-engine
 
+  # This container builds the stream processor jar and submits it to Flink, then exits.
+  flink-submitter:
+    build: ./stream-processor
+    depends_on:
+      - jobmanager
+      - taskmanager
+      - kafka
+      - memgraph
+      - redis

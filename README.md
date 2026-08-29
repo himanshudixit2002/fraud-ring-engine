@@ -77,3 +77,4 @@ The core AI is built using `torch_geometric.nn.GATConv` (Graph Attention Network
 Contributions, issues, and feature requests are welcome! Feel free to check the [issues page](https://github.com/YOUR_USERNAME/fraud-ring-engine/issues).
 
 ---
+*Built for scale. Built to stop fraud.*
